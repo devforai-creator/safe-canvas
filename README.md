@@ -1,11 +1,26 @@
 # Safe Canvas
 
+> 🚨 **⚠️ CRITICAL WARNING - DO NOT USE WITH REAL WORK FILES ⚠️** 🚨
+>
+> **이 앱은 아직 프로덕션 준비가 되지 않았습니다!**
+>
+> - ❌ **실제 작업 중인 파일에 절대 사용하지 마세요**
+> - ❌ Git checkout이 원본 파일을 직접 변경할 수 있습니다
+> - ✅ 테스트용 복사본으로만 테스트하세요
+> - ✅ 중요한 원본은 반드시 별도 백업하세요
+>
+> 자세한 내용: [**SAFETY-CONCERNS.md**](./SAFETY-CONCERNS.md)
+
+---
+
 > 🇰🇷 **한국어 사용자 가이드** | [English Guide](#safe-canvas-1)
 
-## 🎨 클립 스튜디오/포토샵을 위한 자동 버전 관리
+## 🎨 클립 스튜디오/포토샵을 위한 자동 버전 관리 (개발 중)
 
 **Safe Canvas**는 작업물을 저장할 때마다 자동으로 버전을 기록해주는 무료 데스크톱 앱입니다.
 더 이상 `작품_최종.psd`, `작품_최종_진짜최종.psd` 같은 파일명으로 고민하지 마세요!
+
+**⚠️ 현재 상태: 베타 개발 중 - 안전성 아키텍처 재설계 필요**
 
 ### ✨ 주요 기능
 
@@ -47,19 +62,31 @@ npm start
 - 오른쪽 패널에서 모든 버전 목록을 볼 수 있습니다
 - 되돌리고 싶은 버전을 클릭하면 바로 복원됩니다
 
-### 🔒 데이터 안전
+### ⚠️ 테스트 시 주의사항
 
-- 모든 데이터는 내 컴퓨터에만 저장됩니다 (클라우드 업로드 없음)
-- 원본 파일은 절대 삭제되지 않습니다
-- 업계 표준인 Git 시스템으로 안전하게 관리됩니다
+**다시 한번 강조: 실제 작업물에 사용하지 마세요!**
+
+1. ✅ 테스트용 더미 파일만 사용
+2. ✅ 원본과 완전히 분리된 폴더 사용
+3. ✅ 중요하지 않은 파일만 테스트
+4. ❌ 진행 중인 실제 작업 파일 절대 금지
 
 ---
 
 ## 🌏 English Documentation
 
+> 🚨 **⚠️ CRITICAL WARNING - NOT PRODUCTION READY ⚠️** 🚨
+>
+> This app is in early beta and has critical safety issues.
+> See [SAFETY-CONCERNS.md](./SAFETY-CONCERNS.md) for details.
+>
+> **DO NOT USE WITH REAL ARTWORK FILES!**
+
 🎨 Git-based version control for digital artists using **Clip Studio Paint** and **Photoshop**.
 
 A free, open-source desktop application that automatically tracks your artwork versions with Git, making version management as simple as hitting Cmd+S.
+
+**⚠️ Status: Beta Development - Architecture Redesign Required**
 
 ## 🌟 Features
 
@@ -230,23 +257,36 @@ MIT License - See LICENSE file for details
 
 ## 🚨 Known Issues
 
+### ⚠️ CRITICAL - Safety Architecture
+- **Git checkout directly modifies original files** - Risk of data loss
+- **No separation between original and backup files** - Destructive operations affect work files
+- **Architecture redesign required before production use** - See [SAFETY-CONCERNS.md](./SAFETY-CONCERNS.md)
+
+### Minor Issues
 - WSL environment may have Korean font rendering issues (Windows/macOS are fine)
 - Integration tests have timing issues (core functionality verified)
 - Auto-backup branching not yet integrated (function exists)
 
 ## 🎯 Roadmap
 
-### MVP (Current)
+### 🔴 Phase 0: Safety Architecture (BLOCKING)
+- [ ] **Research safe versioning architectures**
+- [ ] **Decide: Backup folder separation vs Git worktree vs File copying**
+- [ ] **Implement safety-first architecture**
+- [ ] **Add automatic safety backups before destructive operations**
+- [ ] **User-facing safety warnings and confirmations**
+
+### MVP (Current - On Hold)
 - [x] File watching
 - [x] Auto-commit
 - [x] Version history UI
 - [x] Restore functionality
 - [x] Test suite
-- [ ] Backup branching
-- [ ] System notifications
-- [ ] Tray icon
+- [ ] ~~Backup branching~~ (Paused - Architecture redesign)
+- [ ] ~~System notifications~~ (Paused)
+- [ ] ~~Tray icon~~ (Paused)
 
-### v1.0 (Future)
+### v1.0 (After Safety Architecture)
 - [ ] Layer metadata extraction
 - [ ] Rule-based auto-commit messages
 - [ ] Multiple project support

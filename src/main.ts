@@ -69,6 +69,9 @@ function setupIPC() {
       // 파일 감시 시작
       if (!fileWatcher) {
         fileWatcher = new FileWatcher();
+      } else {
+        // 기존 감시 중지 후 다시 시작
+        fileWatcher.stopWatching();
       }
 
       fileWatcher.startWatching(folderPath, async (filePath: string) => {
@@ -136,7 +139,21 @@ function setupIPC() {
       return { success: false, error: 'Git이 초기화되지 않았습니다' };
     }
 
-    return await gitManager.checkoutCommit(commitHash);
+    // Checkout 중에는 FileWatcher 일시 중지 (Git의 파일 변경을 자동 커밋하지 않도록)
+    if (fileWatcher && fileWatcher.isWatching()) {
+      fileWatcher.pause();
+    }
+
+    const result = await gitManager.checkoutCommit(commitHash);
+
+    // Checkout 완료 후 FileWatcher 재개 (약간의 지연 후)
+    if (fileWatcher && fileWatcher.isWatching()) {
+      setTimeout(() => {
+        fileWatcher!.resume();
+      }, 2000); // 2초 대기 후 재개
+    }
+
+    return result;
   });
 
   // Git: 현재 커밋 정보 가져오기

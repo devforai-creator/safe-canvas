@@ -140,10 +140,12 @@ export class GitManager {
       // 작업 디렉토리가 clean한지 확인
       const status = await this.git.status();
       if (status.modified.length > 0 || status.not_added.length > 0) {
-        return {
-          success: false,
-          error: '저장되지 않은 변경사항이 있습니다. 먼저 커밋하세요.',
-        };
+        // 자동으로 변경사항 커밋
+        console.log('[GitManager] Auto-committing changes before checkout...');
+        await this.git.add('.');
+        const timestamp = new Date().toLocaleString('ko-KR');
+        await this.git.commit(`복원 전 자동 저장 - ${timestamp}`);
+        console.log('[GitManager] Auto-commit completed');
       }
 
       // 커밋으로 체크아웃

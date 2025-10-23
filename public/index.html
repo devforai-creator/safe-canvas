@@ -30,14 +30,15 @@
 <body>
   <div class="container">
     <h1>🎨 Safe Canvas</h1>
-    <div class="status">
-      <p><strong>상태:</strong> 초기화 중...</p>
-      <p>클립 스튜디오/Photoshop 파일 버전 관리 앱</p>
-    </div>
     <div id="app">
-      <!-- React UI가 여기에 렌더링됩니다 -->
+      <!-- UI가 여기에 렌더링됩니다 -->
     </div>
   </div>
+  <script>
+    // CommonJS 호환성을 위한 전역 객체 설정
+    var exports = {};
+    var module = { exports: exports };
+  </script>
   <script src="../dist/renderer.js"></script>
 </body>
 </html>

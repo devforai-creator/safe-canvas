@@ -7,15 +7,26 @@
     "build": "tsc",
     "start": "npm run build && electron .",
     "dev": "tsc && electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run test:git && npm run test:watcher && npm run test:integration",
+    "test:git": "npx ts-node test/test-git.ts",
+    "test:watcher": "npx ts-node test/test-watcher.ts",
+    "test:integration": "npx ts-node test/test-integration.ts",
+    "test:quick": "npm run test:git"
   },
-  "keywords": ["electron", "git", "clip-studio", "photoshop", "version-control"],
+  "keywords": [
+    "electron",
+    "git",
+    "clip-studio",
+    "photoshop",
+    "version-control"
+  ],
   "author": "",
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^24.9.1",
     "electron": "^38.4.0",
     "electron-builder": "^26.0.12",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "dependencies": {

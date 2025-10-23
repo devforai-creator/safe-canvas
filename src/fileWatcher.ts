@@ -48,6 +48,15 @@ export class FileWatcher {
       .on('add', (relativePath: string) => {
         const fullPath = path.join(folderPath, relativePath);
         console.log(`[FileWatcher] New file added: ${fullPath}`);
+
+        // 새 파일도 변경으로 처리 (자동 커밋 대상)
+        if (this.changeTimeout) {
+          clearTimeout(this.changeTimeout);
+        }
+
+        this.changeTimeout = setTimeout(() => {
+          onFileChange(fullPath);
+        }, 1000);
       })
       .on('error', (error: unknown) => {
         console.error(`[FileWatcher] Error:`, error);
